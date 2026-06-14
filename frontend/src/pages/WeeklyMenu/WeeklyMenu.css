@@ -1,0 +1,307 @@
+/* ══════════════════════════════
+   WEEKLY MENU PAGE
+══════════════════════════════ */
+.weekly-page {
+  min-height: 70vh;
+  padding: 50px 60px 60px;
+  background: #fafafa;
+}
+
+/* Header */
+.weekly-page__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.weekly-page__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff6b00;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.weekly-page__title {
+  font-size: 36px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+}
+
+.weekly-page__subtitle {
+  font-size: 16px;
+  color: #777;
+  margin: 0;
+}
+
+/* Tabs */
+.weekly-page__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.weekly-page__tab {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: 1.5px solid #e0e0e0;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.weekly-page__tab--active.weekly-page__tab--veg {
+  background: #4caf50;
+  border-color: #4caf50;
+  color: #fff;
+}
+
+.weekly-page__tab--active.weekly-page__tab--nonveg {
+  background: #e53935;
+  border-color: #e53935;
+  color: #fff;
+}
+
+/* Loading & Error & Empty */
+.weekly-page__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: #888;
+}
+
+.weekly-page__spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #f0f0f0;
+  border-top: 4px solid #ff6b00;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.weekly-page__error {
+  background: #fff0f0;
+  border: 1px solid #ffcccc;
+  color: #cc0000;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.weekly-page__empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.weekly-page__empty p { font-size: 16px; margin: 0 0 8px; }
+.weekly-page__empty-sub { font-size: 14px; color: #aaa; }
+
+/* ── Table ── */
+.weekly-page__table {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.weekly-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 1px 1fr;
+  gap: 24px;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 28px;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.weekly-row:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.weekly-row--today {
+  border-color: #ff6b00;
+  background: #fff8f3;
+  box-shadow: 0 4px 16px rgba(255,107,0,0.12);
+}
+
+/* Vertical divider between lunch and dinner */
+.weekly-row__divider {
+  width: 1px;
+  height: 44px;
+  background: #f0f0f0;
+}
+
+.weekly-row__day {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.weekly-row__badge {
+  background: #ff6b00;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.weekly-row__meal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ff6b00;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  background: #fff3e0;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.weekly-row__meal p {
+  font-size: 14.5px;
+  color: #333;
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ── Pricing Section ── */
+.weekly-page__pricing {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.weekly-page__pricing-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 28px;
+}
+
+.weekly-page__pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.pricing-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px 20px;
+  border: 1.5px solid #f0f0f0;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.pricing-card--highlight {
+  border-color: #ff6b00;
+  background: #fff8f3;
+}
+
+.pricing-card__icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.pricing-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 10px;
+}
+
+.pricing-card__price {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ff6b00;
+  margin: 0 0 10px;
+}
+
+.pricing-card__price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #999;
+}
+
+.pricing-card__desc {
+  font-size: 12.5px;
+  color: #888;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.weekly-page__pricing-note {
+  font-size: 14px;
+  color: #777;
+}
+
+.weekly-page__pricing-note a {
+  color: #ff6b00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.weekly-page__pricing-note a:hover { text-decoration: underline; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .weekly-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px 22px;
+  }
+  .weekly-row__divider { display: none; }
+  .weekly-row__day {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f5f5f5;
+    width: 100%;
+  }
+  .weekly-page__pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .weekly-page { padding: 36px 20px; }
+  .weekly-page__title { font-size: 26px; }
+  .weekly-page__pricing-grid { grid-template-columns: 1fr; }
+  .weekly-page__tabs { flex-direction: column; align-items: center; }
+  .weekly-page__tab { width: 100%; max-width: 280px; }
+}

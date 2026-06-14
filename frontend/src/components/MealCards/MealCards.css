@@ -1,0 +1,218 @@
+/* ── Meal Cards Section ── */
+.meals {
+  padding: 48px 60px 60px;
+}
+
+.meals__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.meals__title {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #1a1a1a;
+}
+
+.meals__subtitle {
+  font-size: 14px;
+  color: #777;
+  margin: 0;
+}
+
+.meals__view-btn {
+  border: 1.5px solid #ff6b00;
+  color: #ff6b00;
+  background: transparent;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.meals__view-btn:hover { background: #fff3e0; }
+
+/* Grid */
+.meals__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Card */
+.meal-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.meal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.meal-card__image {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+.meal-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.meal-card:hover .meal-card__image img {
+  transform: scale(1.05);
+}
+
+.meal-card__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.4px;
+}
+
+.meal-card__body { padding: 14px 16px; }
+
+.meal-card__name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 5px;
+  color: #1a1a1a;
+}
+
+.meal-card__desc {
+  font-size: 12.5px;
+  color: #777;
+  margin: 0 0 14px;
+  line-height: 1.5;
+  min-height: 36px;
+}
+
+.meal-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meal-card__price {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ff6b00;
+}
+
+.meal-card__per {
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+}
+
+.meal-card__btn {
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.meal-card__btn:hover { background: #e05e00; }
+
+.meal-card__qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #ff6b00;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.meal-card__qty button {
+  width: 32px;
+  height: 32px;
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.meal-card__qty button:hover { background: #e05e00; }
+
+.meal-card__qty span {
+  width: 34px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ff6b00;
+}
+
+/* ── Skeleton Loading ── */
+.meal-card--skeleton {
+  pointer-events: none;
+}
+
+.skeleton-img {
+  height: 180px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.skeleton-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 14px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-line--title { height: 18px; width: 70%; }
+.skeleton-line--short { width: 40%; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .meals__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .meals { padding: 32px 16px; }
+  .meals__grid { grid-template-columns: 1fr; }
+  .meals__header { flex-direction: column; align-items: flex-start; gap: 14px; }
+}

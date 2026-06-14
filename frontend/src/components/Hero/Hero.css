@@ -1,0 +1,155 @@
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+
+  /* Background image settings */
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+/* Dark overlay — makes left side darker so text is easy to read */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  z-index: 1;
+}
+
+/* All content sits above the overlay */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  padding: 60px 60px;
+}
+
+/* Tagline above heading */
+.hero__tagline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffcc80;
+  letter-spacing: 1px;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+/* Main heading */
+.hero__heading {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  color: #ffffff;
+}
+
+.hero__heading-orange {
+  color: #ff6b00;
+}
+
+/* Subtext */
+.hero__subtext {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  margin: 0 0 30px;
+}
+
+/* Buttons */
+.hero__buttons {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.hero__btn {
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.hero__btn--primary {
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.4);
+}
+
+.hero__btn--primary:hover {
+  background: #e05e00;
+  transform: translateY(-1px);
+}
+
+.hero__btn--outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__btn--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* Badges row */
+.hero__badges {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero__badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.hero__badge-icon {
+  font-size: 16px;
+}
+
+.hero__divider {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 18px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 420px;
+    background-position: center center;
+  }
+
+  .hero__content {
+    padding: 48px 24px;
+  }
+
+  .hero__heading {
+    font-size: 32px;
+  }
+
+  .hero__buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

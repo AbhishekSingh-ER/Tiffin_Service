@@ -1,0 +1,213 @@
+/* ══════════════════════════════
+   PLANS PAGE
+══════════════════════════════ */
+.plans-page {
+  min-height: 70vh;
+  padding: 50px 60px 60px;
+  background: #fafafa;
+}
+
+/* Header */
+.plans-page__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.plans-page__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff6b00;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.plans-page__title {
+  font-size: 36px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+}
+
+.plans-page__subtitle {
+  font-size: 16px;
+  color: #777;
+  margin: 0;
+}
+
+/* Grid */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Card */
+.plan-card {
+  border-radius: 16px;
+  border: 2px solid #e0e0e0;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* Popular */
+.plan-card--popular {
+  border-color: #ff6b00;
+  box-shadow: 0 8px 24px rgba(255,107,0,0.15);
+}
+
+/* Dark (Premium) */
+.plan-card--dark {
+  background: #1a1a1a !important;
+  border-color: #ff6b00 !important;
+}
+
+.plan-card--dark .plan-card__name,
+.plan-card--dark .plan-card__price,
+.plan-card--dark .plan-card__duration,
+.plan-card--dark .plan-card__per-meal,
+.plan-card--dark .plan-card__features li {
+  color: #ffffff;
+}
+
+.plan-card--dark .plan-card__time { color: #aaa; }
+.plan-card--dark .plan-card__check { color: #ff6b00; }
+
+/* Popular badge */
+.plan-card__badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff6b00;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Card header */
+.plan-card__header { text-align: center; }
+
+.plan-card__emoji {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.plan-card__name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.plan-card__time {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+/* Price */
+.plan-card__price-box {
+  text-align: center;
+  padding: 16px 0;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.plan-card__price {
+  font-size: 38px;
+  font-weight: 900;
+  color: #ff6b00;
+}
+
+.plan-card__duration {
+  font-size: 16px;
+  font-weight: 500;
+  color: #888;
+  margin-left: 4px;
+}
+
+.plan-card__per-meal {
+  font-size: 13px;
+  color: #888;
+  margin: 6px 0 0;
+}
+
+/* Features */
+.plan-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.plan-card__features li {
+  font-size: 14px;
+  color: #444;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.plan-card__check {
+  color: #ff6b00;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* CTA Button */
+.plan-card__btn {
+  width: 100%;
+  padding: 13px;
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+  margin-top: auto;
+}
+
+.plan-card__btn:hover { background: #e05e00; }
+
+/* Bottom note */
+.plans-note {
+  text-align: center;
+  margin-top: 36px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .plans-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .plans-page { padding: 36px 20px; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .plans-page__title { font-size: 26px; }
+}
