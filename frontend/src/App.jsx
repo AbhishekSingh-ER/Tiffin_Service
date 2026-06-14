@@ -12,6 +12,7 @@ import MyOrders    from "./pages/MyOrders/MyOrders";
 import Profile     from "./pages/Profile/Profile";
 import Plans       from "./pages/Plans/Plans";
 import Contact     from "./pages/Contact/Contact";
+import Subscribe from "./pages/Subscribe/Subscribe";
 import WeeklyMenu  from "./pages/WeeklyMenu/WeeklyMenu";
 import AdminDashboard from "./pages/admin/AdminDashboard/AdminDashboard";
 import AdminOrders    from "./pages/admin/AdminOrders/AdminOrders";
@@ -36,6 +37,7 @@ function App() {
             <Route path="/profile"      element={<Profile />}    />
             <Route path="/plans"        element={<Plans />}      />
             <Route path="/contact"      element={<Contact />}    />
+            <Route path="/subscribe"    element={<Subscribe />}  />
             <Route path="/admin"        element={<AdminDashboard />} />
             <Route path="/admin/orders" element={<AdminOrders />}    />
             <Route path="/admin/menu"   element={<AdminMenu />}      />

@@ -1,0 +1,324 @@
+/* ── Page Layout ── */
+.subscribe-page {
+  min-height: 70vh;
+  padding: 40px 60px 60px;
+  background: #fafafa;
+}
+
+.subscribe-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 28px;
+  align-items: flex-start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ── Left: Plan Card ── */
+.subscribe-plan-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  border: 2px solid #ff6b00;
+  box-shadow: 0 4px 20px rgba(255,107,0,0.1);
+  position: sticky;
+  top: 90px;
+}
+
+.subscribe-plan-card__top {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.subscribe-plan-card__emoji {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.subscribe-plan-card__top h2 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.subscribe-plan-card__time {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+/* Price */
+.subscribe-plan-card__price {
+  text-align: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.subscribe-plan-card__amount {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ff6b00;
+}
+
+.subscribe-plan-card__duration {
+  font-size: 16px;
+  color: #888;
+  margin-left: 4px;
+}
+
+.subscribe-plan-card__per {
+  font-size: 13px;
+  color: #999;
+  margin: 6px 0 0;
+}
+
+/* Meal type toggle */
+.subscribe-meal-type {
+  margin-bottom: 20px;
+}
+
+.subscribe-meal-type p {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #555;
+  margin: 0 0 10px;
+}
+
+.subscribe-meal-type__options {
+  display: flex;
+  gap: 10px;
+}
+
+.subscribe-meal-type__btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #e0e0e0;
+  background: #fafafa;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.subscribe-meal-type__btn--active {
+  border-color: #ff6b00;
+  background: #fff3e0;
+  color: #ff6b00;
+}
+
+/* Summary */
+.subscribe-plan-card__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subscribe-plan-card__summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #555;
+}
+
+.subscribe-plan-card__summary-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 4px 0;
+}
+
+.subscribe-plan-card__summary-total {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+/* ── Right: Form Card ── */
+.subscribe-form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border: 1px solid #f0f0f0;
+}
+
+.subscribe-form-card h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.subscribe-form-card__sub {
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 24px;
+}
+
+.subscribe-error {
+  background: #fff0f0;
+  border: 1px solid #ffcccc;
+  color: #cc0000;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.subscribe-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.subscribe-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subscribe-field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.subscribe-field input {
+  padding: 11px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a1a;
+  font-family: inherit;
+  outline: none;
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+
+.subscribe-field input:focus {
+  border-color: #ff6b00;
+  background: #fff;
+}
+
+.subscribe-field input::placeholder { color: #bbb; }
+
+.subscribe-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+
+.subscribe-submit-btn:hover:not(:disabled) { background: #e05e00; }
+.subscribe-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.subscribe-back-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: #666;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.subscribe-back-btn:hover { border-color: #ff6b00; color: #ff6b00; }
+
+/* ── Success State ── */
+.subscribe-success {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #fafafa;
+}
+
+.subscribe-success__card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 40px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  max-width: 480px;
+  width: 100%;
+}
+
+.subscribe-success__icon {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.subscribe-success__card h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+}
+
+.subscribe-success__card p {
+  font-size: 15px;
+  color: #555;
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.subscribe-success__sub {
+  font-size: 14px !important;
+  color: #888 !important;
+}
+
+.subscribe-success__actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.subscribe-success__actions button {
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  transition: background 0.2s;
+}
+
+.subscribe-success__actions button:hover { background: #e05e00; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .subscribe-page { padding: 30px 20px; }
+  .subscribe-layout { grid-template-columns: 1fr; }
+  .subscribe-row { grid-template-columns: 1fr; }
+}

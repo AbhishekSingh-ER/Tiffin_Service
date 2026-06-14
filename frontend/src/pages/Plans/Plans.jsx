@@ -137,7 +137,7 @@ export default function Plans() {
               {/* CTA */}
               <button
                 className="plan-card__btn"
-                onClick={() => navigate("/menu")}
+                onClick={() => navigate("/subscribe", { state: { plan: plan.name } })}
               >
                 Get Started
               </button>
