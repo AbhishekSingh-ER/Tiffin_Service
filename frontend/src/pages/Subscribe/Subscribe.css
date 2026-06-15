@@ -322,3 +322,62 @@
   .subscribe-layout { grid-template-columns: 1fr; }
   .subscribe-row { grid-template-columns: 1fr; }
 }
+
+/* ── Not logged in ── */
+.subscribe-not-logged-in {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #fafafa;
+}
+
+.subscribe-not-logged-in__card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 40px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.subscribe-not-logged-in__card span {
+  font-size: 52px;
+}
+
+.subscribe-not-logged-in__card h2 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.subscribe-not-logged-in__card p {
+  font-size: 14.5px;
+  color: #777;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.subscribe-login-btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: #ff6b00;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+
+.subscribe-login-btn:hover { background: #e05e00; }

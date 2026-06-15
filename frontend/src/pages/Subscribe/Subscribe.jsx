@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { createSubscription } from "../../services/api";
 import Navbar from "../../components/Navbar/Navbar";
@@ -7,25 +7,24 @@ import Footer from "../../components/Footer/Footer";
 import "./Subscribe.css";
 
 const PLAN_DETAILS = {
-  "Lunch Only"    : { price: 1800, time: "12:00 PM – 2:00 PM",    perMeal: 60,  emoji: "☀️" },
-  "Dinner Only"   : { price: 1800, time: "8:00 PM – 10:00 PM",    perMeal: 60,  emoji: "🌙" },
-  "Lunch + Dinner": { price: 3000, time: "Lunch & Dinner both",    perMeal: 50,  emoji: "🍱" },
-  "Premium"       : { price: 3800, time: "Lunch & Dinner + Sunday",perMeal: 45,  emoji: "👑" },
+  "Lunch Only"    : { price: 1800, time: "12:00 PM – 2:00 PM",     perMeal: 60, emoji: "☀️" },
+  "Dinner Only"   : { price: 1800, time: "8:00 PM – 10:00 PM",     perMeal: 60, emoji: "🌙" },
+  "Lunch + Dinner": { price: 3000, time: "Lunch & Dinner both",     perMeal: 50, emoji: "🍱" },
+  "Premium Plan"       : { price: 3800, time: "Lunch & Dinner + Sunday", perMeal: 45, emoji: "👑" },
 };
 
 export default function Subscribe() {
-  const { user }   = useAuth();
-  const navigate   = useNavigate();
-  const location   = useLocation();
+  const { user }  = useAuth();
+  const navigate  = useNavigate();
+  const location  = useLocation();
 
-  // Plan name passed via navigation state e.g. navigate("/subscribe", { state: { plan: "Lunch Only" } })
   const planName = location.state?.plan || "Lunch Only";
-  const plan     = PLAN_DETAILS[planName];
+  const plan     = PLAN_DETAILS[planName] || PLAN_DETAILS["Lunch Only"];
 
   const [mealType, setMealType] = useState("Veg");
   const [form, setForm] = useState({
-    fullName: user?.name  || "",
-    phone   : user?.phone || "",
+    fullName: user?.name    || "",
+    phone   : user?.phone   || "",
     street  : user?.address || "",
     city    : "",
     pincode : "",
@@ -34,12 +33,6 @@ export default function Subscribe() {
   const [error, setError]     = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-
-  // Redirect to login if not logged in
-  if (!user) {
-    navigate("/login");
-    return null;
-  }
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -52,7 +45,6 @@ export default function Subscribe() {
       setError("Please fill in all required fields.");
       return;
     }
-
     try {
       setLoading(true);
       await createSubscription({
@@ -68,6 +60,28 @@ export default function Subscribe() {
     }
   };
 
+  // ── Not logged in ──
+  if (!user) {
+    return (
+      <>
+        <Navbar />
+        <div className="subscribe-not-logged-in">
+          <div className="subscribe-not-logged-in__card">
+            <span>🔒</span>
+            <h2>Login Required</h2>
+            <p>You need to be logged in to subscribe to a meal plan.</p>
+            <Link to="/login" className="subscribe-login-btn">Login to Continue</Link>
+            <button className="subscribe-back-btn" onClick={() => navigate("/plans")}>
+              ← Back to Plans
+            </button>
+          </div>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  // ── Success ──
   if (success) {
     return (
       <>
@@ -76,14 +90,14 @@ export default function Subscribe() {
           <div className="subscribe-success__card">
             <span className="subscribe-success__icon">🎉</span>
             <h2>Subscription Confirmed!</h2>
-            <p>You have successfully subscribed to the <strong>{planName}</strong> plan.</p>
+            <p>You have successfully subscribed to the <strong>{planName}</strong> plan ({mealType}).</p>
             <p className="subscribe-success__sub">
-              Your first meal will be delivered starting tomorrow. <br />
+              Your first meal will be delivered starting tomorrow.<br />
               Delivery time: <strong>{plan.time}</strong>
             </p>
-            <div className="subscribe-success__actions">
-              <button onClick={() => navigate("/")}>Go to Home</button>
-            </div>
+            <button className="subscribe-submit-btn" onClick={() => navigate("/")}>
+              Go to Home
+            </button>
           </div>
         </div>
         <Footer />
@@ -91,11 +105,11 @@ export default function Subscribe() {
     );
   }
 
+  // ── Main Form ──
   return (
     <>
       <Navbar />
       <main className="subscribe-page">
-
         <div className="subscribe-layout">
 
           {/* Left — Plan Summary */}
@@ -129,6 +143,7 @@ export default function Subscribe() {
               </div>
             </div>
 
+            {/* Summary */}
             <div className="subscribe-plan-card__summary">
               <div className="subscribe-plan-card__summary-row">
                 <span>Plan</span><span>{planName}</span>
@@ -146,15 +161,16 @@ export default function Subscribe() {
             </div>
           </div>
 
-          {/* Right — Delivery Address Form */}
+          {/* Right — Delivery Form */}
           <div className="subscribe-form-card">
             <h2>Delivery Details</h2>
-            <p className="subscribe-form-card__sub">We'll deliver your meals to this address every day.</p>
+            <p className="subscribe-form-card__sub">
+              We'll deliver your meals to this address every day.
+            </p>
 
             {error && <div className="subscribe-error">⚠️ {error}</div>}
 
             <form className="subscribe-form" onSubmit={handleSubmit}>
-
               <div className="subscribe-row">
                 <div className="subscribe-field">
                   <label>Full Name *</label>
@@ -193,22 +209,14 @@ export default function Subscribe() {
                   onChange={handleChange} placeholder="Near landmark (optional)" />
               </div>
 
-              <button
-                type="submit"
-                className="subscribe-submit-btn"
-                disabled={loading}
-              >
+              <button type="submit" className="subscribe-submit-btn" disabled={loading}>
                 {loading ? "Processing..." : `✅ Subscribe for ₹${plan.price}/month`}
               </button>
 
-              <button
-                type="button"
-                className="subscribe-back-btn"
-                onClick={() => navigate("/plans")}
-              >
+              <button type="button" className="subscribe-back-btn"
+                onClick={() => navigate("/plans")}>
                 ← Back to Plans
               </button>
-
             </form>
           </div>
 

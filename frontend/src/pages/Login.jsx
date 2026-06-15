@@ -78,7 +78,7 @@ export default function Login() {
           </div>
 
           <div className="auth-forgot">
-            <a href="#">Forgot Password?</a>
+            <Link to="/forgot-password">Forgot Password?</Link>
           </div>
 
           <button

@@ -5,6 +5,7 @@ import { CartProvider }  from "./context/CartContext";
 import Home        from "./pages/Home";
 import Login       from "./pages/Login";
 import Register    from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword/ForgotPassword";
 import Menu        from "./pages/Menu/Menu";
 import Cart        from "./pages/Cart/Cart";
 import PlaceOrder  from "./pages/PlaceOrder/PlaceOrder";
@@ -29,6 +30,7 @@ function App() {
             <Route path="/"             element={<Home />}       />
             <Route path="/login"        element={<Login />}      />
             <Route path="/register"     element={<Register />}   />
+            <Route path="/forgot-password"  element={<ForgotPassword />}  />
             <Route path="/menu"         element={<Menu />}       />
             <Route path="/weekly-menu"  element={<WeeklyMenu />} />
             <Route path="/cart"         element={<Cart />}       />
