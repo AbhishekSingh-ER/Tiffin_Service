@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
+import { FaEye, FaEyeSlash } from "react-icons/fa";   // Import icons
 import "./AuthPages.css";
 
 export default function Login() {
-  const { login }  = useAuth();
-  const navigate   = useNavigate();
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const [form, setForm]       = useState({ email: "", password: "" });
-  const [error, setError]     = useState("");
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -19,7 +21,6 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Frontend validation
     if (!form.email || !form.password) {
       setError("Please fill in all fields.");
       return;
@@ -28,9 +29,8 @@ export default function Login() {
     try {
       setLoading(true);
       await login(form.email, form.password);
-      navigate("/"); // redirect to homepage after login
+      navigate("/");
     } catch (err) {
-      // Show exact error message from backend
       setError(
         err.response?.data?.message || "Login failed. Please try again."
       );
@@ -39,22 +39,21 @@ export default function Login() {
     }
   };
 
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
+
   return (
     <div className="auth-page">
       <div className="auth-card">
-
-        {/* Logo */}
         <div className="auth-logo">
           <span className="auth-logo-orange">Tiffin</span> Service
         </div>
         <p className="auth-tagline">Welcome back! Login to your account</p>
 
-        {/* Error message from backend */}
         {error && <div className="auth-error">⚠️ {error}</div>}
 
-        {/* Form */}
         <form className="auth-form" onSubmit={handleSubmit}>
-
           <div className="auth-field">
             <label>Email Address</label>
             <input
@@ -68,34 +67,37 @@ export default function Login() {
 
           <div className="auth-field">
             <label>Password</label>
-            <input
-              type="password"
-              name="password"
-              placeholder="Enter your password"
-              value={form.password}
-              onChange={handleChange}
-            />
+            <div className="password-wrapper">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Enter your password"
+                value={form.password}
+                onChange={handleChange}
+              />
+              <button
+                type="button"
+                className="password-toggle-btn"
+                onClick={togglePasswordVisibility}
+                aria-label="Toggle password visibility"
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
           </div>
 
           <div className="auth-forgot">
             <Link to="/forgot-password">Forgot Password?</Link>
           </div>
 
-          <button
-            type="submit"
-            className="auth-btn"
-            disabled={loading}
-          >
+          <button type="submit" className="auth-btn" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
-
         </form>
 
         <p className="auth-switch">
-          Don't have an account?{" "}
-          <Link to="/register">Sign Up</Link>
+          Don't have an account? <Link to="/register">Sign Up</Link>
         </p>
-
       </div>
     </div>
   );
